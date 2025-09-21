@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Lluvia de Girasoles</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background-color: #E5BE01; /* Amarillo */
+      font-family: Arial, sans-serif;
+      position: relative;
+      height: 100vh;
+    }
+
+    .girasol {
+      position: absolute;
+      pointer-events: none;
+      animation: mover 5s linear forwards;
+    }
+
+    @keyframes mover {
+      0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--x), var(--y)) scale(0.8);
+        opacity: 0;
+      }
+    }
+
+    .mensaje {
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      opacity: 0;
+      transition: opacity 2s;
+    }
+
+    .linea1 {
+      font-size: 36px;
+      font-weight: bold;
+      color: white;
+    }
+
+    .linea2 {
+      font-size: 24px;
+      font-weight: bold;
+      color: red;
+      margin-top: 10px;
+    }
+
+    .mostrar {
+      opacity: 1;
+    }
+
+    button {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      padding: 10px 20px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      background: orange;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <button id="boton">🌻 Agregar girasol</button>
+
+  <div class="mensaje" id="mensaje">
+    <div class="linea1">Feliz 21 de setiembre</div>
+    <div class="linea2">(no vuelvo a apostar por algo así)</div>
+  </div>
+
+  <script>
+    function crearGirasol() {
+      const girasol = document.createElement("div");
+      girasol.className = "girasol";
+      girasol.textContent = "🌻";
+
+      // Escoger una esquina al azar
+      const esquina = Math.floor(Math.random() * 4); // 0=top-left, 1=top-right, 2=bottom-left, 3=bottom-right
+      const maxX = window.innerWidth;
+      const maxY = window.innerHeight;
+      let startX, startY, x, y;
+
+      switch (esquina) {
+        case 0: // arriba izquierda
+          startX = 0; startY = 0;
+          x = Math.random() * maxX;
+          y = Math.random() * maxY;
+          girasol.style.left = "0px";
+          girasol.style.top = "0px";
+          break;
+        case 1: // arriba derecha
+          startX = maxX; startY = 0;
+          x = -Math.random() * maxX;
+          y = Math.random() * maxY;
+          girasol.style.right = "0px";
+          girasol.style.top = "0px";
+          break;
+        case 2: // abajo izquierda
+          startX = 0; startY = maxY;
+          x = Math.random() * maxX;
+          y = -Math.random() * maxY;
+          girasol.style.left = "0px";
+          girasol.style.bottom = "0px";
+          break;
+        case 3: // abajo derecha
+          startX = maxX; startY = maxY;
+          x = -Math.random() * maxX;
+          y = -Math.random() * maxY;
+          girasol.style.right = "0px";
+          girasol.style.bottom = "0px";
+          break;
+      }
+
+      // Movimiento hacia destino
+      girasol.style.setProperty("--x", `${x}px`);
+      girasol.style.setProperty("--y", `${y}px`);
+
+      // Tamaño aleatorio
+      const size = Math.floor(Math.random() * 30) + 20; // 20px - 50px
+      girasol.style.fontSize = `${size}px`;
+
+      document.body.appendChild(girasol);
+
+      setTimeout(() => girasol.remove(), 5000);
+    }
+
+    // Crear girasoles continuamente (uno por uno)
+    setInterval(crearGirasol, 400);
+
+    // Mostrar mensaje después de 10 segundos
+    setTimeout(() => {
+      document.getElementById("mensaje").classList.add("mostrar");
+    }, 10000);
+
+    // Botón que agrega un girasol manual
+    document.getElementById("boton").addEventListener("click", crearGirasol);
+  </script>
+</body>
+</html>
